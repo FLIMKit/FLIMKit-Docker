@@ -16,6 +16,11 @@ export DISPLAY=:100
 geometry=${FLIMKIT_GEOMETRY:-1440x900}
 export FLIMKIT_WEB_PASSWORD=${FLIMKIT_WEB_PASSWORD:-$FLIMKIT_PASSWORD}
 
+if [ -z "$FLIMKIT_WEB_PASSWORD" ]; then
+    echo "[flimkit] FLIMKIT_PASSWORD is not set, so FLIMKit will not start: anyone who could reach port ${FLIMKIT_WEB_PORT} could use FLIMKit and browse the mounted data. Set FLIMKIT_PASSWORD and start the container again." >&2
+    exit 1
+fi
+
 # A restart reuses the container, so /tmp keeps the lock and socket from the
 # previous run and Xvfb refuses to start on a display it thinks is active.
 if [ -e /tmp/.X100-lock ] && ! xdpyinfo -display :100 >/dev/null 2>&1; then
@@ -55,10 +60,6 @@ if [ "${FLIMKIT_DESKTOP:-0}" = "1" ]; then
     fi
     x11vnc -display :100 -forever -shared -localhost -rfbport 5900 "${auth_args[@]}" -bg -o /tmp/x11vnc.log
     websockify --web=/usr/share/novnc "${FLIMKIT_DESKTOP_PORT:-14501}" localhost:5900 >/tmp/websockify.log 2>&1 &
-fi
-
-if [ -z "$FLIMKIT_WEB_PASSWORD" ]; then
-    echo "[flimkit] FLIMKIT_PASSWORD is not set: anyone who can reach port ${FLIMKIT_WEB_PORT} can use FLIMKit and browse the mounted data." >&2
 fi
 
 exec flimkit

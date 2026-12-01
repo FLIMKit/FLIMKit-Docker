@@ -67,7 +67,7 @@ Set `FLIMKIT_BRIDGE_TOKEN` and give clients the same token; without it the bridg
 
 | Variable | Default | Effect |
 |---|---|---|
-| `FLIMKIT_PASSWORD` | not set | Password for the web UI (user `flimkit`) and for the desktop view. Without it, anyone who can reach the port can use FLIMKit and browse `/data`. |
+| `FLIMKIT_PASSWORD` | not set, required | Password for the web UI (user `flimkit`) and for the desktop view. The web image will not start without it, since anyone who could reach the port could use FLIMKit and browse `/data`. |
 | `FLIMKIT_DESKTOP` | `0` | Set to `1` to also serve the full desktop through noVNC on port 14501, for the few windows the web UI does not cover. Publish that port too. |
 | `FLIMKIT_GEOMETRY` | `1440x900` | Size of the virtual screen FLIMKit draws on |
 | `TZ` | `Etc/UTC` | Time zone for log timestamps |

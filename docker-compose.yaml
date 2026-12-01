@@ -9,7 +9,8 @@ services:
       - /mnt/tank/flimkit-config:/config
     environment:
       - TZ=Etc/UTC
-      # - FLIMKIT_PASSWORD=choose-a-password
+      # Required: the container refuses to start until this is set
+      - FLIMKIT_PASSWORD=
       # - FLIMKIT_DESKTOP=1
     restart: unless-stopped
     shm_size: 512m
